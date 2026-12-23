@@ -106,9 +106,9 @@
  .tl-card,.tl-plan{padding:24px!important}
 }
 @media (prefers-reduced-motion:reduce){.tl-choice .wp-block-button__link{transition:none}.tl-choice .wp-block-button__link:hover{transform:none}}
-.tl-static-header{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:-8px -8px 32px;padding:14px clamp(20px,4vw,48px);background:#fff;border-bottom:1px solid #d9e2ec;color:#102a43;font-family:Arial,sans-serif}
+.tl-static-header{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:-8px -8px 32px;padding:14px clamp(20px,4vw,48px);background:#f5f8fc;border-bottom:1px solid #d9e2ec;color:#102a43;font-family:Arial,sans-serif}
 .tl-static-header a{color:inherit;text-decoration:none}
-.tl-static-header__brand{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.tl-static-header__brand{font-size:22px;font-weight:800;letter-spacing:-.03em;color:#0969da!important}
 .tl-static-header__nav{display:flex;align-items:center;gap:28px;margin-left:auto}
 .tl-static-header__nav a{font-size:15px;font-weight:600}
 .tl-static-header__nav a:hover,.tl-static-header__brand:hover{text-decoration:underline}
