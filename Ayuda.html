@@ -1,0 +1,340 @@
+<!-- wp:html -->
+<div id="tv-help-app">
+<style>
+#tv-help-app{width:100%;max-width:none!important;margin:0!important;padding:12px 0 48px!important;font-family:inherit;color:#102A43;box-sizing:border-box}
+#tv-help-app *{box-sizing:border-box}
+#tv-help-app [hidden]{display:none!important}
+#tv-help-app .hp-shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;align-items:start;background:#fff}
+#tv-help-app .hp-side{position:sticky;top:var(--hp-top,12px);align-self:start;padding:0 12px 12px 10px!important;border-right:1px solid #e6edf5}
+#tv-help-app .hp-side h2{display:flex;align-items:center;gap:8px;font-size:16px!important;line-height:1.3!important;margin:0 0 8px!important;padding:6px 0 0!important;color:#102A43!important;font-weight:700!important}
+#tv-help-app .hp-toc{list-style:none!important;margin:0!important;padding:6px!important;border:1px solid #d9e2ec;border-radius:8px;background:#fff}
+#tv-help-app .hp-toc li{margin:0!important;padding:0!important;list-style:none!important}
+#tv-help-app .hp-toc a{display:flex;align-items:center;gap:8px;min-height:30px;padding:4px 8px;border-radius:6px;color:#243b53!important;font-size:13px;line-height:1.3;text-decoration:none!important}
+#tv-help-app .hp-toc a:hover{background:#f5f8ff;color:#1D4ED8!important}
+#tv-help-app .hp-toc a.hp-on{background:#eef4ff;color:#1D4ED8!important;box-shadow:inset 2px 0 0 #1D4ED8;font-weight:700}
+#tv-help-app .hp-toc .hp-i{flex:0 0 18px;text-align:center}
+#tv-help-app .hp-side-foot{margin:10px 0 0!important;display:flex;flex-direction:column;gap:6px}
+#tv-help-app .hp-main{min-width:0;padding:0 10px 0 16px!important}
+#tv-help-app .hp-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin:0 0 12px!important}
+#tv-help-app .hp-head h1{font-size:24px!important;line-height:1.25!important;margin:0!important;padding:0!important;color:#102A43!important;font-weight:700!important}
+#tv-help-app .hp-lead{margin:4px 0 0!important;color:#486581;font-size:14px;line-height:1.5;max-width:900px}
+#tv-help-app .hp-tools{display:flex;flex-wrap:wrap;gap:6px}
+#tv-help-app .hp-btn{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;min-height:0!important;margin:0!important;padding:7px 12px!important;border:1px solid #cbd9ea!important;border-radius:6px!important;background:#fff!important;color:#102A43!important;font:inherit;font-size:13px!important;font-weight:700!important;line-height:1.3!important;box-shadow:none!important;cursor:pointer;text-decoration:none!important;white-space:nowrap}
+#tv-help-app .hp-btn:hover{border-color:#1D4ED8!important;color:#1D4ED8!important;background:#f5f8ff!important}
+#tv-help-app .hp-btn-primary{background:#1D4ED8!important;border-color:#1D4ED8!important;color:#fff!important}
+#tv-help-app .hp-btn-primary:hover{background:#1e40af!important;color:#fff!important}
+#tv-help-app .hp-btn:focus-visible,#tv-help-app .hp-toggle:focus-visible,#tv-help-app .hp-toc a:focus-visible{outline:3px solid #9fb3c8;outline-offset:2px}
+#tv-help-app .hp-box{margin:0 0 12px!important;border:1px solid #d9e2ec;border-radius:8px;background:#fff;scroll-margin-top:16px}
+#tv-help-app .hp-box-head{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #e6edf5}
+#tv-help-app .hp-box.hp-closed .hp-box-head{border-bottom:0}
+#tv-help-app .hp-box.hp-closed .hp-body{display:none}
+#tv-help-app .hp-toggle{display:flex!important;align-items:center;gap:8px;flex:1 1 auto;width:auto!important;min-height:0!important;margin:0!important;padding:4px 2px!important;border:0!important;background:none!important;box-shadow:none!important;color:#102A43!important;font:inherit;font-size:15px!important;font-weight:700!important;line-height:1.3!important;text-align:left;cursor:pointer}
+#tv-help-app .hp-count{margin-left:6px;padding:1px 8px;border-radius:999px;background:#f3f4f6;color:#374151;font-size:11.5px;font-weight:700}
+#tv-help-app .hp-body{padding:12px 16px 14px!important;font-size:14px;line-height:1.6;color:#243b53}
+#tv-help-app .hp-body p{margin:0 0 10px!important}
+#tv-help-app .hp-body h3{font-size:14px!important;line-height:1.35!important;margin:14px 0 6px!important;padding:0!important;color:#102A43!important;font-weight:700!important}
+#tv-help-app .hp-body h3:first-child{margin-top:0!important}
+#tv-help-app .hp-body ul,#tv-help-app .hp-body ol{margin:0 0 10px!important;padding-left:22px!important}
+#tv-help-app .hp-body li{margin:0 0 4px!important}
+#tv-help-app .hp-k{display:inline-block;padding:0 6px;border:1px solid #cbd9ea;border-radius:5px;background:#f8fafc;color:#102A43;font-size:12.5px;font-weight:700;line-height:1.6;white-space:nowrap}
+#tv-help-app .hp-steps{counter-reset:hp;list-style:none!important;padding:0!important;display:grid;gap:8px}
+#tv-help-app .hp-steps li{counter-increment:hp;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;margin:0!important;padding:10px 12px;border:1px solid #e6edf5;border-radius:8px;background:#fbfcfe}
+#tv-help-app .hp-steps li::before{content:counter(hp);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1D4ED8;color:#fff;font-size:13px;font-weight:700}
+#tv-help-app .hp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:0 0 10px}
+#tv-help-app .hp-card{padding:10px 12px;border:1px solid #e6edf5;border-left:3px solid var(--g,#1D4ED8);border-radius:6px;background:#fff}
+#tv-help-app .hp-card b{display:block;margin-bottom:2px;color:#102A43}
+#tv-help-app .hp-card p{margin:0!important;font-size:13px;line-height:1.5}
+#tv-help-app .hp-ent{--g:#B45309}
+#tv-help-app .hp-pro{--g:#047857}
+#tv-help-app .hp-rec{--g:#BE185D}
+#tv-help-app .hp-equ{--g:#0e7490}
+#tv-help-app .hp-rut{--g:#7C3AED}
+#tv-help-app .hp-tip{margin:10px 0!important;padding:10px 12px;border-radius:8px;background:#eff6ff;border:1px solid #c7d8ff;color:#1e3a8a;font-size:13.5px;line-height:1.5}
+#tv-help-app .hp-warn{background:#fffaeb;border-color:#fedf89;color:#7a2e0e}
+#tv-help-app table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 10px!important}
+#tv-help-app th,#tv-help-app td{padding:7px 9px!important;border-bottom:1px solid #e6edf5!important;text-align:left;vertical-align:top}
+#tv-help-app th{background:#f8fafc;color:#486581;font-weight:700}
+#tv-help-app .hp-faq dt{margin:10px 0 2px!important;font-weight:700;color:#102A43}
+#tv-help-app .hp-faq dt:first-child{margin-top:0!important}
+#tv-help-app .hp-faq dd{margin:0 0 4px!important;padding:0!important}
+#tv-help-app .hp-empty{padding:14px;border:1px dashed #cbd9ea;border-radius:8px;color:#486581;font-size:13px}
+#tv-help-app mark{background:#fff3bf;color:inherit;padding:0 1px;border-radius:2px}
+#tv-help-app .hp-search{width:100%;margin:0 0 8px!important;padding:7px 9px!important;border:1px solid #cbd9ea!important;border-radius:6px!important;background:#fff!important;color:#102A43!important;font:inherit;font-size:13px!important}
+@media(max-width:900px){#tv-help-app .hp-shell{grid-template-columns:1fr}#tv-help-app .hp-side{position:static;border-right:0;padding:0 10px 12px!important}#tv-help-app .hp-main{padding:0 10px!important}}
+</style>
+
+<div class="hp-shell">
+<aside class="hp-side" aria-labelledby="hp-toc-title">
+<h2 id="hp-toc-title">📖 Contenido</h2>
+<input type="search" class="hp-search" id="hp-search" placeholder="Buscar en la ayuda…" aria-label="Buscar en la ayuda">
+<ul class="hp-toc" id="hp-toc"></ul>
+<div class="hp-side-foot"><a class="hp-btn hp-btn-primary" href="/simulador/">▶ Ir al Simulador</a></div>
+</aside>
+
+<div class="hp-main">
+<div class="hp-head">
+<div><h1>Ayuda del simulador</h1><p class="hp-lead">TallerLean reproduce un día a día de tu taller: los vehículos que entran, por dónde pasan, quién los atiende y con qué equipos. Así puedes ver plazos, colas y ocupación antes de cambiar nada en el taller real.</p></div>
+<div class="hp-tools"><button type="button" class="hp-btn" id="hp-open-all">Desplegar todo</button><button type="button" class="hp-btn" id="hp-close-all">Recoger todo</button></div>
+</div>
+<p class="hp-empty" id="hp-noresults" hidden>No hay ningún apartado con ese texto.</p>
+
+<section class="hp-box" id="ayuda-empezar" data-icon="🚀" data-title="Empezar en 5 minutos">
+<div class="hp-body">
+<p>La forma más rápida de entender el simulador es cargar un taller de ejemplo y simularlo:</p>
+<ol class="hp-steps">
+<li><div>Abre el <a href="/simulador/">Simulador</a>, pulsa <span class="hp-k">🏭 Taller ▾</span> y elige <span class="hp-k">📋 Plantilla: Taller de reparaciones</span> o <span class="hp-k">🎨 Plantilla: Taller de carrocerías</span>. Se carga un taller completo: áreas, procesos, personas, equipos, tipos de vehículo con su recorrido, el Plan del mes y algunas vacaciones.</div></li>
+<li><div>Pulsa el botón redondo <span class="hp-k">▶</span> (arriba a la derecha). El simulador revisa el modelo y te dice si falta algo.</div></li>
+<li><div>Si está todo bien, pulsa <span class="hp-k">▶</span> otra vez. Se abre la ventana <b>Simular el modelo</b>.</div></li>
+<li><div>Pulsa <span class="hp-k">Enviar y simular</span>. En un segundo verás un resumen: vehículos que entran y salen, plazo medio y las conclusiones principales.</div></li>
+<li><div>Pulsa <span class="hp-k">Cerrar</span>: la página baja sola hasta <b>📊 Resultados</b>, bajo el Calendario, con todos los gráficos.</div></li>
+</ol>
+<p class="hp-tip">Después, cambia una sola cosa (por ejemplo, pon a un operario de vacaciones o quita un elevador), vuelve a simular y compara. Así es como se le saca partido.</p>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-pantalla" data-icon="🧭" data-title="La pantalla del simulador">
+<div class="hp-body">
+<table>
+<thead><tr><th>Zona</th><th>Para qué sirve</th></tr></thead>
+<tbody>
+<tr><td><b>Elementos</b> (izquierda)</td><td>Lista de todo lo que tiene tu taller, agrupado: Entity, Procesos, Recursos, Equipamiento y Ruta. El <span class="hp-k">+</span> de cada grupo crea uno nuevo. La <span class="hp-k">✕</span> recoge la barra.</td></tr>
+<tr><td><b>Propiedades</b></td><td>Se abre junto a Elementos al seleccionar algo. Ahí se editan sus datos: nombre, tipo, horario, recorrido… Se cierra con su <span class="hp-k">✕</span>.</td></tr>
+<tr><td><b>Barra superior</b></td><td><span class="hp-k">🏭 Taller</span> carga plantillas · <span class="hp-k">⚙ Simulación</span> abre los Datos de simulación · <span class="hp-k">📊 Resultados</span> lleva a los resultados de la última simulación · <span class="hp-k">✦ Optimización</span> (próximamente) · <span class="hp-k">▶</span> valida y simula.</td></tr>
+<tr><td><b>Layout</b></td><td>El plano del taller: áreas y equipos colocados donde están en realidad.</td></tr>
+<tr><td><b>Plan</b></td><td>Calendario de entradas: qué vehículos llegan cada día, a qué hora y cuántos.</td></tr>
+<tr><td><b>Calendario</b></td><td>Vacaciones de cada persona.</td></tr>
+<tr><td><b>Resultados</b></td><td>Lo que ha pasado en la última simulación.</td></tr>
+</tbody>
+</table>
+<p>Todo se guarda solo en <b>este navegador</b> (verás «✓ Guardado en este navegador»). Cada acordeón (Layout, Plan, Calendario, Resultados) se pliega con su flecha <span class="hp-k">▾</span>.</p>
+<p class="hp-tip hp-warn">En una ventana privada (InPrivate o incógnito) el navegador borra lo guardado al cerrarla. Para no perder un taller, trabaja en una ventana normal.</p>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-elementos" data-icon="🧩" data-title="Los elementos del taller">
+<div class="hp-body">
+<div class="hp-grid">
+<div class="hp-card hp-ent"><b>🚘 Entity · tipo de vehículo o trabajo</b><p>Por ejemplo «Mantenimiento», «Avería» o «Siniestro grave». Cada una tiene su color y su <b>recorrido</b> (los pasos que sigue en el taller). Llega según el Plan o, si lo eliges, de forma aleatoria con una <i>Tasa Llegada</i>.</p></div>
+<div class="hp-card hp-pro"><b>↔ Proceso · lo que se hace</b><p>Recepción, Diagnosis, Chapa, Pintura, Entrega… Es el nombre de la tarea. Cuánto dura y quién la hace se indica en cada paso del recorrido de la Entity, porque no tarda lo mismo pintar un golpe leve que un siniestro.</p></div>
+<div class="hp-card hp-rec"><b>👤 Recurso · las personas</b><p>Cada persona tiene un <b>tipo</b> (Asesor, Operario, Administrativo, Recambios), un <b>horario</b> de mañana y tarde y sus días de trabajo. Solo trabajan las que están en estado <b>Activo</b>.</p></div>
+<div class="hp-card hp-equ"><b>🔧 Equipamiento · los equipos</b><p>Elevador, Pupitre, Cabina de pintura y Bancada. Se crean con los enlaces <span class="hp-k">＋ Elevador</span>… o arrastrándolos al Layout. Un equipo solo atiende un vehículo a la vez y sigue el horario del taller.</p></div>
+<div class="hp-card hp-rut"><b>➜ Ruta</b><p>Forma antigua de indicar el recorrido. Ya no hace falta: los recorridos se definen dentro de cada Entity. Si tienes rutas de antes, se siguen respetando.</p></div>
+</div>
+<p>Al seleccionar un elemento en la lista se abre su ficha en <b>Propiedades</b>. Bajo cada nombre verás un resumen: los pasos de una Entity, en cuántos recorridos se usa un proceso, o el tipo de una persona o equipo.</p>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-recorrido" data-icon="🛣" data-title="El recorrido de una Entity">
+<div class="hp-body">
+<p>En la ficha de una Entity, el acordeón <b>Procesos</b> define por dónde pasa el vehículo, en orden. Cada paso tiene:</p>
+<table>
+<thead><tr><th>Campo</th><th>Qué significa</th></tr></thead>
+<tbody>
+<tr><td><b>Proceso</b></td><td>Qué se hace en ese paso.</td></tr>
+<tr><td><b>Tiempo</b></td><td><b>Uniforme</b>: un valor al azar entre un mínimo y un máximo (lo más habitual: «entre 1 y 2 horas»). <b>Constante</b>: siempre lo mismo. <b>Exponencial</b>: casi siempre corto y, a veces, mucho más largo (útil para esperas como un pedido).</td></tr>
+<tr><td><b>Unidades</b></td><td>Segundos, minutos, horas o días.</td></tr>
+<tr><td><b>Recursos</b></td><td>Qué tipos de persona hacen falta. Si marcas dos (por ejemplo Asesor y Operario), el paso solo empieza cuando hay uno libre de cada.</td></tr>
+<tr><td><b>Equipamiento</b></td><td>Qué tipo de equipo hace falta (por ejemplo, un Elevador). Si no hay ninguno libre, el vehículo espera.</td></tr>
+<tr><td><b>Asignación</b></td><td>Si hay varias personas del mismo tipo libres: <b>Menor ocupación</b> elige a la que menos ha trabajado; <b>Aleatoria</b>, a cualquiera.</td></tr>
+</tbody>
+</table>
+<p>Con las flechas <span class="hp-k">↑</span> <span class="hp-k">↓</span> se cambia el orden de los pasos. Un paso sin recursos (por ejemplo, «Pedido de recambios») corre solo, también de noche: sirve para esperas que no ocupan a nadie del taller.</p>
+<p class="hp-tip">Si una persona tiene que esperar a algo externo (un recambio, una autorización del perito), ponlo como un paso aparte sin recursos. Si no, esa persona queda ocupada todo el tiempo de espera y parecerá un cuello de botella que no existe.</p>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-horario" data-icon="🕗" data-title="Horario de trabajo y vacaciones">
+<div class="hp-body">
+<p>En la ficha de cada persona, <b>Horario de trabajo</b> tiene dos tramos (Mañana y Tarde) y los días que trabaja (L a V por defecto). Debajo se ve el total, por ejemplo «= 8 h al día en dos tramos». Si solo hace jornada de mañana, quita la tarde con su <span class="hp-k">✕</span>.</p>
+<p>El botón <span class="hp-k">Aplicar este horario a todos los recursos</span> copia ese horario a todo el equipo.</p>
+<p>En el acordeón <b>🗓 Calendario</b> arrastra a una persona desde Elementos al día en que está de vacaciones (o selecciónala y pulsa <span class="hp-k">+</span> en el día). Haz clic en un día marcado para alargar las vacaciones hasta otra fecha o quitarlas.</p>
+<p>Durante la simulación, cada persona trabaja solo dentro de su horario, en sus días y fuera de sus vacaciones.</p>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-layout" data-icon="▭" data-title="El Layout: plano, áreas y equipos">
+<div class="hp-body">
+<ul>
+<li><span class="hp-k">🗺 Plano</span>: carga un plano de fondo (JPG, PNG o DXF), ajusta su opacidad y su tamaño, o quítalo. Desde aquí también puedes borrar el layout entero.</li>
+<li><span class="hp-k">▭ Añadir área</span>: dibuja una zona del taller (Recepción, Chapa, Cabina…). Las áreas se mueven y se cambian de tamaño con el ratón.</li>
+<li>Arrastra los equipos desde Elementos y colócalos dentro de su área.</li>
+<li><span class="hp-k">−</span> <span class="hp-k">+</span> y <span class="hp-k">⤢ Ajustar</span> controlan el zoom.</li>
+</ul>
+<p>El Layout es visual: ayuda a ver el taller, pero la simulación no usa las distancias del plano. Lo que cuenta es cuántos equipos de cada tipo hay.</p>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-plan" data-icon="📅" data-title="El Plan de entradas y los escenarios">
+<div class="hp-body">
+<p>El <b>Plan</b> es el calendario de llegadas. Cada entrada dice qué Entity llega, qué día, a qué hora y cuántos vehículos. Arrastra una Entity desde Elementos a un día, o selecciónala y pulsa <span class="hp-k">+</span> en el día. Haz clic en una entrada para cambiar la cantidad o la hora, o arrástrala a otro día.</p>
+<p>Cada día muestra las horas de trabajo que trae el Plan frente a la capacidad de los operarios ese día (por ejemplo «32,9 / 40 h»), descontando vacaciones. <b>Los días en rojo superan la capacidad</b>: es muy probable que ese día se acumulen coches.</p>
+<h3>⚡ Escenario</h3>
+<p>Para no ir día a día, el botón <span class="hp-k">⚡ Escenario</span> carga el Plan con frecuencias: para cada Entity eliges «Todos los días laborables», «Veces por semana» o «Veces al mes», cuántas veces, cuántos vehículos y a qué hora, y el periodo (Desde / Hasta).</p>
+<ul>
+<li><span class="hp-k">＋ Cargar</span> en una línea la añade al Plan al momento; <span class="hp-k">Cargar todas y cerrar</span> carga todas.</li>
+<li><span class="hp-k">💾 Guardar</span> le pone nombre al escenario para editarlo o borrarlo después. <span class="hp-k">↻ Reaplicar</span> quita sus entradas y las vuelve a cargar con la configuración actual.</li>
+<li>Marca «Sustituir las entradas que ya tenga la Entity en el periodo» para no duplicar.</li>
+</ul>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-datos" data-icon="⚙" data-title="Datos de simulación">
+<div class="hp-body">
+<p>Se abren con <span class="hp-k">⚙ Simulación</span>.</p>
+<table>
+<thead><tr><th>Dato</th><th>Qué significa</th></tr></thead>
+<tbody>
+<tr><td><b>Réplicas</b></td><td>Cuántas veces se repite la simulación con tiempos distintos. Con 10 réplicas el resultado es una media fiable; con 1 depende mucho de la suerte.</td></tr>
+<tr><td><b>Semilla</b></td><td>Fija los números al azar. Con la misma semilla y el mismo modelo sale exactamente el mismo resultado, así que, al comparar dos cambios, mantén la semilla. <span class="hp-k">Aleatoria</span> elige otra.</td></tr>
+<tr><td><b>Horizonte</b></td><td>Solo se usa con Entity en «Tasa Llegada»: cuánto tiempo siguen llegando vehículos. Con el Plan, el periodo lo marcan sus fechas.</td></tr>
+<tr><td><b>Warm-up</b></td><td>No se usa: con un Plan de fechas el taller empieza vacío el primer día, como en la realidad.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-motor" data-icon="🧠" data-title="Cómo simula el taller">
+<div class="hp-body">
+<p>La simulación se ejecuta en un servidor y sigue estas reglas:</p>
+<ol>
+<li><b>Llegadas.</b> Cada entrada del Plan hace entrar sus vehículos ese día a esa hora.</li>
+<li><b>Recorrido.</b> Cada vehículo sigue los pasos de su Entity en orden. El tiempo de cada paso se sortea según lo indicado (por ejemplo, entre 1 y 2 h).</li>
+<li><b>Colas.</b> Si no hay persona o equipo libre, el vehículo espera. Se atiende por orden de llegada, pero un vehículo atascado no frena a otro que necesita recursos distintos.</li>
+<li><b>Horario.</b> Un paso solo empieza si sus personas están trabajando. Si no se termina antes del fin del tramo, <b>se pausa</b> y sigue en el siguiente tramo (después de comer, al día siguiente o el lunes), con el vehículo, la persona y el equipo reservados.</li>
+<li><b>Vacaciones y fines de semana.</b> Quien está de vacaciones o no trabaja ese día no está disponible.</li>
+<li><b>Final.</b> La simulación sigue hasta que sale el último vehículo (como máximo, 60 días después de la última llegada).</li>
+<li><b>Réplicas.</b> Todo se repite tantas veces como réplicas, cada una con otra semilla, y se calcula la media y su margen (intervalo del 95 %).</li>
+</ol>
+<p class="hp-tip">Los plazos se miden en <b>horas de reloj</b>: un coche que entra el lunes a las 17:00 y sale el martes a las 10:00 ha estado 17 h en el taller, aunque solo se haya trabajado en él unas pocas.</p>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-resultados" data-icon="📊" data-title="Leer los resultados">
+<div class="hp-body">
+<p>Tras simular, el resumen aparece en la ventana y los detalles en el acordeón <b>📊 Resultados</b>, bajo el Calendario. El botón <span class="hp-k">📊 Resultados</span> de la barra superior te lleva directamente a ellos.</p>
+<table>
+<thead><tr><th>Bloque</th><th>Qué mirar</th></tr></thead>
+<tbody>
+<tr><td><b>Conclusiones</b></td><td>Frases destacadas: el proceso con más espera, el tipo de persona más ocupado, el equipo más usado y los vehículos que no han terminado.</td></tr>
+<tr><td><b>Cifras principales</b></td><td>Vehículos terminados, plazo medio de entrega, % que sale el mismo día, espera media y ocupación de los operarios.</td></tr>
+<tr><td><b>Plazo por tipo de vehículo</b></td><td>Cuánto tarda de media cada Entity, su máximo y cuánto de eso es espera. El «±» es el margen entre réplicas.</td></tr>
+<tr><td><b>Ocupación</b></td><td>Horas trabajadas sobre las horas de horario, por tipo, por persona y por equipo. La línea gris marca el <b>85 %</b>: por encima (▲) no queda margen para imprevistos.</td></tr>
+<tr><td><b>Cuellos de botella</b></td><td>Espera media antes de cada proceso, de mayor a menor. El primero es donde se forma la cola.</td></tr>
+<tr><td><b>Evolución día a día</b></td><td>Vehículos que entran (azul) y salen (naranja) cada día, y la línea verde con los que quedan en el taller al cerrar. Si la línea verde sube y no baja, el taller no da abasto.</td></tr>
+</tbody>
+</table>
+<p>Pasa el ratón por cualquier barra o día para ver el detalle. <span class="hp-k">⬇ CSV</span> descarga todos los indicadores para abrirlos en Excel, y <span class="hp-k">↻ Actualizar</span> vuelve a pedirlos al servidor.</p>
+<p class="hp-tip">Ocupación baja y plazos largos a la vez suelen indicar que el problema no es la gente, sino un equipo (una sola cabina o bancada) o personas que coinciden en pocos días por las vacaciones.</p>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-planes" data-icon="⭐" data-title="Planes de usuario">
+<div class="hp-body">
+<p>Tu plan aparece arriba a la derecha del simulador, por ejemplo <span class="hp-k">Plan Gratis</span>. Pasa el ratón por encima para ver sus límites.</p>
+<table>
+<thead><tr><th>Plan</th><th>Para quién</th><th>Qué puedes simular</th></tr></thead>
+<tbody>
+<tr><td><b>Gratis</b></td><td>Para conocer el simulador y probarlo con un taller pequeño.</td><td>Hasta <b>3 Entity</b> con llegadas, <b>3 recursos</b> activos, <b>3 equipos</b> activos y un Plan de <b>5 días laborables</b> (40 h de jornada). Si usas «Tasa Llegada», un horizonte de hasta 40 h.</td></tr>
+<tr><td><b>Profesional</b></td><td>Para talleres que quieren simular su operación real.</td><td>Sin límites: todas las Entity, personas y equipos que necesites, y el Plan de los días o meses que quieras.</td></tr>
+<tr><td><b>A medida</b></td><td>Para proyectos personalizados, cuando nos contactas para estudiar tu taller con nosotros.</td><td>Sin límites, con el acompañamiento del equipo de TallerLean.</td></tr>
+</tbody>
+</table>
+<h3>Cómo se cuentan los límites</h3>
+<ul>
+<li><b>Entity con llegadas</b>: solo cuentan las que tienen entradas en el Plan o están en «Tasa Llegada». Puedes tener otras creadas sin usar.</li>
+<li><b>Recursos y equipos activos</b>: solo cuentan los que están en estado <b>Activo</b>. Para probar variantes, deja el resto en «Pendiente» o «En revisión».</li>
+<li><b>5 días laborables</b>: se cuentan de lunes a viernes, desde la primera hasta la última entrada del Plan. Por ejemplo, de un miércoles al martes siguiente.</li>
+</ul>
+<h3>Si tu modelo supera el plan</h3>
+<p>Al pulsar <span class="hp-k">▶</span> verás en rojo qué límite se supera, por ejemplo «Tu plan Gratis permite 3 recursos activos y el modelo tiene 9». Reduce el modelo o cambia de plan.</p>
+<p class="hp-tip">Para pasar al plan Profesional o pedir un proyecto a medida, escríbenos a <a href="mailto:admin@tallerlean.com">admin@tallerlean.com</a>.</p>
+<p>Cada usuario ve solo sus propias simulaciones.</p>
+</div>
+</section>
+
+<section class="hp-box" id="ayuda-faq" data-icon="❓" data-title="Preguntas frecuentes y problemas">
+<div class="hp-body">
+<dl class="hp-faq">
+<dt>«Tu plan Gratis permite…».</dt>
+<dd>Tu modelo supera algún límite de tu plan. Mira el apartado <a href="#ayuda-planes">Planes de usuario</a>.</dd>
+<dt>Arriba sale «⚠ Sin sesión» o «Recarga la página o vuelve a iniciar sesión».</dt>
+<dd>Tu sesión ha caducado. Recarga la página y, si sigue igual, vuelve a iniciar sesión en tallerlean.com.</dd>
+<dt>«No se pudo conectar con la API».</dt>
+<dd>El servidor de simulación no responde. Póngase en contacto con <a href="mailto:admin@tallerlean.com">admin@tallerlean.com</a>.</dd>
+<dt>El ▶ dice que falta algo.</dt>
+<dd>Lee el aviso: indica qué Entity o qué paso tiene el problema. Lo más habitual es una Entity sin pasos, un paso que pide un tipo de persona o equipo que no existe o no está «Activo», o una persona sin horario válido.</dd>
+<dt>Hay vehículos «sin terminar».</dt>
+<dd>Al acabar la simulación quedaban coches en el taller: llegan más de los que se pueden atender. Mira los cuellos de botella y los días en rojo del Plan.</dd>
+<dt>Al repetir la simulación salen otros números.</dt>
+<dd>Si has cambiado algo del modelo (aunque sea una hora del Plan) el resultado cambia. Con el mismo modelo y la misma semilla sale siempre igual.</dd>
+<dt>He perdido mi taller.</dt>
+<dd>Se guarda en el navegador donde lo hiciste. En otro navegador, otro ordenador o en una ventana privada no estará. Para tener una copia, valida con ▶ y usa <span class="hp-k">Descargar .json</span>.</dd>
+<dt>¿Puedo empezar de cero?</dt>
+<dd>Sí: <span class="hp-k">🗺 Plano</span> → <span class="hp-k">🗑 Borrar layout actual</span>, o carga una plantilla y cámbiala a tu medida.</dd>
+</dl>
+</div>
+</section>
+</div>
+</div>
+
+<script>
+(function(){
+function hpInit(){
+var root=document.getElementById('tv-help-app');if(!root)return;
+if(root.getAttribute('data-ready'))return;root.setAttribute('data-ready','1');
+var boxes=Array.prototype.slice.call(root.querySelectorAll('.hp-box')),toc=root.querySelector('#hp-toc'),links={};
+boxes.forEach(function(box,i){
+var body=box.querySelector('.hp-body');body.id=box.id+'-body';
+var head=document.createElement('div');head.className='hp-box-head';
+var tg=document.createElement('button');tg.type='button';tg.className='hp-toggle';tg.setAttribute('aria-controls',body.id);
+var ic=document.createElement('span');ic.setAttribute('aria-hidden','true');ic.textContent=box.getAttribute('data-icon')||'';
+var lb=document.createElement('span');lb.textContent=box.getAttribute('data-title')||'';
+var n=document.createElement('span');n.className='hp-count';n.textContent=String(i+1);n.setAttribute('aria-hidden','true');
+tg.appendChild(ic);tg.appendChild(lb);tg.appendChild(n);head.appendChild(tg);box.insertBefore(head,body);
+tg.addEventListener('click',function(){setOpen(box,box.classList.contains('hp-closed'));});
+var li=document.createElement('li'),a=document.createElement('a');a.href='#'+box.id;
+var ai=document.createElement('span');ai.className='hp-i';ai.setAttribute('aria-hidden','true');ai.textContent=box.getAttribute('data-icon')||'';
+a.appendChild(ai);a.appendChild(document.createTextNode(box.getAttribute('data-title')||''));
+a.addEventListener('click',function(e){e.preventDefault();go(box.id,true);});
+li.appendChild(a);toc.appendChild(li);links[box.id]=a;
+if(i)setOpen(box,false);else setOpen(box,true);
+});
+function setOpen(box,open){if(open){box.classList.remove('hp-closed');}else{box.classList.add('hp-closed');}box.querySelector('.hp-toggle').setAttribute('aria-expanded',open?'true':'false');}
+function mark(id){Object.keys(links).forEach(function(k){if(k===id){links[k].classList.add('hp-on');}else{links[k].classList.remove('hp-on');}});}
+function go(id,push){var box=root.querySelector('#'+id);if(!box)return;setOpen(box,true);mark(id);
+if(push){try{history.replaceState(null,'','#'+id);}catch(err){}}
+setTimeout(function(){try{box.scrollIntoView({behavior:'smooth',block:'start'});}catch(err){box.scrollIntoView();}},30);}
+root.querySelector('#hp-open-all').addEventListener('click',function(){boxes.forEach(function(b){if(!b.hidden)setOpen(b,true);});});
+root.querySelector('#hp-close-all').addEventListener('click',function(){boxes.forEach(function(b){setOpen(b,false);});});
+var search=root.querySelector('#hp-search'),noRes=root.querySelector('#hp-noresults');
+function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+search.addEventListener('input',function(){var q=norm(search.value.trim()),any=false;
+boxes.forEach(function(b){var hit=!q||norm(b.textContent).indexOf(q)!==-1;b.hidden=!hit;links[b.id].parentNode.hidden=!hit;if(hit){any=true;if(q)setOpen(b,true);}});
+noRes.hidden=any;if(!q){boxes.forEach(function(b,i){setOpen(b,i===0);});}});
+window.addEventListener('hashchange',function(){var hh=(location.hash||'').replace('#','');if(hh){if(root.querySelector('#'+hh))go(hh,false);}});
+var h=(location.hash||'').replace('#','');if(h){if(root.querySelector('#'+h)){go(h,false);}}else{mark(boxes[0].id);}
+function fitLeft(){
+root.style.removeProperty('margin-left');root.style.removeProperty('width');
+var vw=document.documentElement.clientWidth,left=0,right=vw,el=root.parentElement;
+while(el){if(el===document.body)break;var cs=getComputedStyle(el);if(cs.overflowX!=='visible'){var bx=el.getBoundingClientRect();left=Math.max(left,bx.left);right=Math.min(right,bx.right);}el=el.parentElement;}
+var r=root.getBoundingClientRect(),g=8,newLeft=left+g;
+root.style.setProperty('margin-left',(newLeft-r.left)+'px','important');
+root.style.setProperty('width',(right-g-newLeft)+'px','important');
+}
+function stickTop(){
+var top=12,bar=document.getElementById('wpadminbar');
+if(bar){if(getComputedStyle(bar).position==='fixed')top+=bar.offsetHeight;}
+var hd=document.querySelector('header.wp-block-template-part')||document.querySelector('.wp-site-blocks header');
+if(hd){if(!root.contains(hd)){var ps=getComputedStyle(hd).position;if(ps==='sticky'||ps==='fixed')top+=hd.getBoundingClientRect().height;}}
+root.style.setProperty('--hp-top',Math.round(top)+'px');
+}
+fitLeft();stickTop();
+window.addEventListener('resize',function(){fitLeft();stickTop();});
+(function(){var lastW=document.documentElement.clientWidth,raf=0;if(typeof ResizeObserver!=='function')return;new ResizeObserver(function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var w=document.documentElement.clientWidth;if(w!==lastW){lastW=w;fitLeft();}});}).observe(document.body);})();
+}
+if(document.getElementById('tv-help-app')){hpInit();}else{document.addEventListener('DOMContentLoaded',hpInit);}
+})();
+</script>
+</div>
+
+<!-- /wp:html -->
